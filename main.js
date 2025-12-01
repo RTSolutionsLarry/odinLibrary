@@ -6,6 +6,30 @@ const genreName = document.getElementById('genreName');
 const cardsContainer = document.getElementsByClassName('cardsContainer')[0];
 let library = [];
 
+
+//book refactor code
+class Book {
+    bookId;
+
+    get bookId() {
+        return this.bookId;
+    }
+
+    constructor(name,author,numberOfPages,genre,hasBeenRead) {
+        this.name = name;
+        this.author = author;
+        this.numberOfPages = numberOfPages;
+        this.genre = genre;
+        this.hasBeenRead = hasBeenRead;
+        this.bookId = crypto.randomUUID()         
+    }
+
+    addBook(newBook) {
+        library.push(newBook);        
+    }
+}
+
+/** 
 //this is the book constructor
 function Book(name,author,numberOfPages,genre,hasBeenRead) {
     this.name = name;
@@ -26,6 +50,7 @@ function addBook(name,author,numberOfPages,genre,hasBeenRead) {
     newBook.bookIdGen();
     library.push(newBook);
 }
+*/
 
 const clearGrid = () => {
     const gridItems = document.getElementsByClassName('card');
@@ -80,6 +105,7 @@ const removeCardButton = (button,book,card) => {
 }
 
 const displayBook = (book) => {
+    
     const card = document.createElement('div');
     card.setAttribute('class','card');
     card.classList.add(book.bookId);
@@ -132,7 +158,7 @@ const displayBook = (book) => {
 }
 
 const addCard = (library) => {
-    const newBook = library[library.length - 1];
+    const newBook = library[library.length - 1];    
     displayBook(newBook)    
 }
 
@@ -145,7 +171,8 @@ const clearInputs = () => {
 
 //Add Book button
 addBookButton.addEventListener('click', ()=> {
-    addBook(bookName.value,authorName.value,numberOfPages.value,genreName.value,false);
+    const newBook = new Book(bookName.value,authorName.value,numberOfPages.value,genreName.value,false);
+    library.push(newBook);
 //    displayBook(library);
     clearInputs();
     addCard(library);
